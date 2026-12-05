@@ -42,17 +42,50 @@ $$\hat{T}_{t+1} = T_t + \widehat{\Delta T_t}$$
 
 ### Neural Network Architecture
 
-    14 Input Features
-          |
-    Dense (64) + ReLU
-          |
-    Dense (32) + ReLU
-          |
-    Dense (1)
-          |
-    Predicted Temperature Change
-          |
-    Next-Hour Temperature
+flowchart TD
+    A["Historical Weather Data"] --> B["Preprocessing and Feature Engineering"]
+    B --> C["14 Input Features"]
+    C --> D["Feature Standardization"]
+
+    subgraph NN["Temperature-Tendency Neural Network"]
+        D --> E["Input Layer: 14 Features"]
+        E --> F["Linear Layer: 14 → 64"]
+        F --> G["ReLU Activation"]
+        G --> H["Linear Layer: 64 → 32"]
+        H --> I["ReLU Activation"]
+        I --> J["Linear Layer: 32 → 1"]
+    end
+
+    J --> K["Standardized Temperature Change"]
+    K --> L["Inverse Target Standardization"]
+    L --> M["Predicted Temperature Change"]
+    M --> N["Temperature Reconstruction"]
+    N --> O["Next-Hour Temperature Forecast"]
+
+    B --> P["Physical Feature Engineering"]
+    P --> Q["Solar Radiation"]
+    P --> R["Thermal Difference"]
+    P --> S["Wind Exchange"]
+
+    Q --> T["Empirical Physical Model - TBD"]
+    R --> T
+    S --> T
+
+    T -.-> U["Hybrid Physics-ML Model - TBD"]
+    M -.-> U
+    U -.-> V["Physics-Guided Loss - TBD"]
+    U -.-> W["Hybrid Temperature Forecast - TBD"]
+    W -.-> X["Ablation and Validation - TBD"]
+
+    classDef completed fill:#14532d,stroke:#22c55e,color:#fff
+    classDef neural fill:#1e3a8a,stroke:#60a5fa,color:#fff
+    classDef physics fill:#581c87,stroke:#c084fc,color:#fff
+    classDef pending fill:#78350f,stroke:#f59e0b,color:#fff,stroke-dasharray:5 5
+
+    class A,B,C,D,K,L,M,N,O completed
+    class E,F,G,H,I,J neural
+    class P,Q,R,S physics
+    class T,U,V,W,X pending
 
 Training configuration:
 
@@ -101,22 +134,28 @@ where:
 
 This formulation represents a simplified physical hypothesis rather than a governing atmospheric equation.
 
-## Research Roadmap
+## Progress Map
 
-- [x] Meteorological data acquisition and preprocessing
-- [x] Exploratory data analysis
+### Phase I — Data and Baseline Modeling
+- [x] Historical meteorological data acquisition
+- [x] Data preprocessing and exploratory analysis
 - [x] Persistence baseline
-- [x] Neural network forecasting
 - [x] Temporal feature engineering
+- [x] Neural network forecasting
 - [x] Temperature-tendency learning
+
+### Phase II — Physics-Guided Exploration
 - [x] Physically motivated feature engineering
 - [x] Physical feature correlation analysis
-- [ ] Multicollinearity and feature contribution analysis
-- [ ] Empirical temperature-tendency modeling
+- [x] Model and analysis checkpointing
+- [ ] Empirical physical tendency modeling
+
+### Phase III — Hybrid Scientific Machine Learning
 - [ ] Hybrid physics-ML residual learning
 - [ ] Physics-guided loss formulation
-- [ ] Ablation studies and stronger baseline comparisons
-- [ ] Seasonal and geographical generalization
+
+### Phase IV — Experimental Validation
+- [ ] Ablation studies, baseline comparisons and generalization
 
 ## Tech Stack
 
