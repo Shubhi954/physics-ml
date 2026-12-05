@@ -1,6 +1,10 @@
-# Strata | Physics-Guided Weather Forecasting
+# Strata 
 
-An ongoing Scientific Machine Learning (SciML) project investigating temperature-tendency learning and physically motivated priors for short-term atmospheric temperature forecasting.
+> Physics-Guided Weather Forecasting
+
+---
+
+A Scientific Machine Learning (SciML) project investigating temperature-tendency learning and physically motivated priors for short-term atmospheric temperature forecasting.
 
 ## Overview
 
@@ -39,8 +43,6 @@ $$\Delta T_t = T_{t+1} - T_t$$
 The final forecast is reconstructed as:
 
 $$\hat{T}_{t+1} = T_t + \widehat{\Delta T_t}$$
-
-### Neural Network Architecture
 
 ## Architecture
 
