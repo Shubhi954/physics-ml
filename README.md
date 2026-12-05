@@ -42,6 +42,9 @@ $$\hat{T}_{t+1} = T_t + \widehat{\Delta T_t}$$
 
 ### Neural Network Architecture
 
+## Architecture
+
+```mermaid
 flowchart TD
     A["Historical Weather Data"] --> B["Preprocessing and Feature Engineering"]
     B --> C["14 Input Features"]
@@ -77,15 +80,22 @@ flowchart TD
     U -.-> W["Hybrid Temperature Forecast - TBD"]
     W -.-> X["Ablation and Validation - TBD"]
 
-    classDef completed fill:#14532d,stroke:#22c55e,color:#fff
-    classDef neural fill:#1e3a8a,stroke:#60a5fa,color:#fff
-    classDef physics fill:#581c87,stroke:#c084fc,color:#fff
-    classDef pending fill:#78350f,stroke:#f59e0b,color:#fff,stroke-dasharray:5 5
+    classDef completed fill:#DCFCE7,stroke:#22C55E,color:#14532D
+    classDef neural fill:#DBEAFE,stroke:#60A5FA,color:#1E3A8A
+    classDef physics fill:#F3E8FF,stroke:#C084FC,color:#581C87
+    classDef pending fill:#FFEDD5,stroke:#F59E0B,color:#78350F,stroke-dasharray:5 5
 
     class A,B,C,D,K,L,M,N,O completed
     class E,F,G,H,I,J neural
     class P,Q,R,S physics
     class T,U,V,W,X pending
+```
+
+**Legend**
+- Green: Implemented forecasting pipeline
+- Blue: Neural network architecture
+- Purple: Physical feature exploration
+- Orange: Proposed research components (TBD)
 
 Training configuration:
 
